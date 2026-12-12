@@ -2,3 +2,6 @@
 *.tfstate*
 node_modules/
 website/style.css
+*.zip
+__pycache__/
+*.py[cod]
