@@ -2,8 +2,12 @@ terraform {
   required_version = ">= 1.5.0"
   required_providers {
     aws = {
-      source  = "hashicorp/aws"
+      source  = "hashicorp/aws",
       version = "~> 5.0"
+    }
+    archive = {
+      source = "hashicorp/archive",
+      version = "~> 2.0"
     }
   }
 
@@ -111,6 +115,79 @@ resource "aws_s3_bucket_policy" "site_policy" {
       }
     ]
   })
+}
+
+resource "aws_dynamodb_table" "visitors_table" {
+  name         = "czepiel-dev-visitors"
+  billing_mode = "PAY_PER_REQUEST"
+  hash_key     = "id"
+
+  attribute {
+    name = "id"
+    type = "S"
+  }
+}
+
+resource "aws_iam_role" "lambda_visitors" {
+  name = "czepiel-dev-lambda-role"
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17"
+
+    Statement = [
+      {
+        Principal = { Service = "lambda.amazonaws.com" }
+        Action    = "sts:AssumeRole"
+        Effect    = "Allow"
+      }
+    ]
+  })
+}
+
+resource "aws_iam_role_policy_attachment" "lambda_arn" {
+  role       = aws_iam_role.lambda_visitors.name
+  policy_arn = "arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+}
+
+resource "aws_iam_policy" "lambda_policy" {
+  policy = jsonencode({
+    Version = "2012-10-17"
+
+    Statement = [
+      {
+        Action   = ["dynamodb:UpdateItem", "dynamodb:GetItem"]
+        Effect   = "Allow"
+        Resource = aws_dynamodb_table.visitors_table.arn
+      }
+    ]
+  })
+}
+
+resource "aws_iam_role_policy_attachment" "lambda_attach" {
+  role       = aws_iam_role.lambda_visitors.name
+  policy_arn = aws_iam_policy.lambda_policy.arn
+}
+
+data "archive_file" "lambda_zip" {
+  type        = "zip"
+  source_file = "${path.module}/../backend/lambda_function.py"
+  output_path = "${path.module}/lambda_function.zip"
+}
+
+resource "aws_lambda_function" "visitor_counter" {
+  function_name = "czepiel-dev-visitor-counter"
+
+  filename         = data.archive_file.lambda_zip.output_path
+  source_code_hash = data.archive_file.lambda_zip.output_base64sha256
+  role             = aws_iam_role.lambda_visitors.arn
+
+  handler = "lambda_function.lambda_handler"
+  runtime = "python3.12"
+
+  environment {
+    variables = {
+      TABLE_NAME = aws_dynamodb_table.visitors_table.name
+    }
+  }
 }
 
 output "bucket_name" {
