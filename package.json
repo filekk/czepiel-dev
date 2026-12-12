@@ -24,5 +24,8 @@
     "@tailwindcss/cli": "^4.3.5",
     "geist": "^1.9.2",
     "tailwindcss": "^4.3.5"
+  },
+  "dependencies": {
+    "terraform": "^1.28.0"
   }
 }
