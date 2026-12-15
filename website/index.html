@@ -3,22 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Filip Czepiel · Cloud, DevOps &amp; AI Engineering</title>
+  <title>Filip Czepiel · Junior Cloud / DevOps Engineer · AI infrastructure &amp; MLOps</title>
   <meta name="description" content="Filip Czepiel: student Informatyki Stosowanej na Politechnice Łódzkiej, AWS Certified Solutions Architect – Associate. Szukam stażu na lato 2027: Cloud, DevOps, AI Engineering / MLOps." />
   <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0a0b0d" media="(prefers-color-scheme: dark)" />
   <link rel="canonical" href="https://czepiel.dev/" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://czepiel.dev/" />
-  <meta property="og:title" content="Filip Czepiel | Cloud, DevOps & AI Engineering" />
+  <meta property="og:title" content="Filip Czepiel · Junior Cloud / DevOps Engineer · AI infrastructure & MLOps" />
   <meta property="og:description" content="AWS SAA-C03 | Politechnika Łódzka | Team lead Avida (Collabothon 2026). Szukam stażu na lato 2027." />
   <meta property="og:locale" content="pl_PL" />
   <meta property="og:locale:alternate" content="en_US" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image" content="https://czepiel.dev/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Filip Czepiel, Junior Cloud / DevOps Engineer, AI infrastructure & MLOps, AWS Certified (SAA-C03). czepiel.dev" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
   <link rel="preload" href="./fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="./style.css" />
-  <script>(function(){var s=null;try{s=localStorage.getItem("czepiel_lang")}catch(e){}var l=s==="en"||s==="pl"?s:((navigator.language||"pl").toLowerCase().indexOf("pl")===0?"pl":"en");if(l==="en"){var h=document.documentElement;h.lang="en";h.classList.add("i18n-pending");setTimeout(function(){h.classList.remove("i18n-pending")},1500)}})();</script>
+  <script>document.documentElement.classList.add("js");(function(){var s=null;try{s=localStorage.getItem("czepiel_lang")}catch(e){}var l=s==="en"||s==="pl"?s:((navigator.language||"pl").toLowerCase().indexOf("pl")===0?"pl":"en");if(l==="en"){var h=document.documentElement;h.lang="en";h.classList.add("i18n-pending");setTimeout(function(){h.classList.remove("i18n-pending")},1500)}})();</script>
 </head>
 <body class="bg-bg text-fg">
 
@@ -58,8 +62,8 @@
         <div class="hidden items-center md:flex">
           <a class="nav-link" href="#experience" data-i18n="nav_exp">Doświadczenie</a>
           <a class="nav-link" href="#skills" data-i18n="nav_skills">Umiejętności</a>
-          <a class="nav-link" href="#contact" data-i18n="nav_contact">Kontakt</a>
         </div>
+        <a class="nav-link" href="#contact" data-i18n="nav_contact">Kontakt</a>
         <button id="lang-toggle" type="button" class="nav-link ml-1 gap-1.5 border border-line font-medium text-fg" aria-label="Switch to English" lang="en">
           <span id="lang-label">EN</span>
         </button>
@@ -73,13 +77,15 @@
     <section id="hero" class="container-page grid gap-12 pb-16 pt-14 md:pt-20 lg:grid-cols-12 lg:gap-10 lg:pb-20 lg:pt-24" aria-labelledby="hero-name">
       <div class="lg:col-span-7 lg:pt-6">
         <h1 id="hero-name" class="text-[clamp(3rem,8.5vw,5.75rem)] font-semibold leading-[0.95] tracking-[-0.04em]">Filip Czepiel</h1>
-        <p class="mt-6 max-w-[34rem] text-xl leading-snug text-muted md:text-2xl md:leading-snug" data-i18n="positioning">
-          Buduję infrastrukturę chmurową na AWS i zmierzam w stronę AI Engineering i MLOps.
+        <p class="mt-6 text-xl font-medium leading-snug tracking-[-0.01em] md:text-2xl md:leading-snug">
+          <span class="block">Junior Cloud / DevOps Engineer</span><span class="sr-only">, </span><span class="block" data-i18n="role_focus">Infrastruktura AI i MLOps</span>
+        </p>
+        <p class="mt-3 max-w-[34rem] text-lg leading-relaxed text-muted" data-i18n="positioning">
+          Buduję i automatyzuję infrastrukturę na AWS jako kod, a teraz przenoszę to doświadczenie na serwowanie modeli językowych.
         </p>
 
-        <p class="mt-8 inline-flex items-center gap-2.5 rounded-full border border-line bg-surface py-1.5 pl-3 pr-3.5 text-[0.9375rem] font-medium text-ok-text">
-          <span class="status-dot still" aria-hidden="true"></span>
-          <span data-i18n="status">Staż · lato 2027 · Cloud / DevOps / AI</span>
+        <p class="mt-8 inline-flex items-center rounded-full border border-line-strong bg-surface px-3.5 py-1.5 text-[0.9375rem] font-medium">
+          <span data-i18n="status">Szukam stażu na lato 2027</span>
         </p>
 
         <ul class="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-[0.9375rem]">
@@ -93,7 +99,7 @@
           <a id="cta-email" class="btn btn-primary flex-1 justify-center sm:flex-none" href="mailto:filip.czepiel@gmail.com">
             <svg aria-hidden="true"><use href="#i-mail"/></svg><span data-i18n="cta_email">Napisz do mnie</span>
           </a>
-          <button type="button" class="btn btn-icon" data-copy="filip.czepiel@gmail.com" aria-label="Kopiuj adres e-mail: filip.czepiel@gmail.com" data-i18n-aria="copy_aria" title="filip.czepiel@gmail.com">
+          <button type="button" class="btn btn-icon" data-copy aria-label="Kopiuj adres e-mail" data-i18n-aria="copy_aria" data-tip="Kopiuj adres" data-i18n-tip="copy_tip">
             <svg class="i-idle" aria-hidden="true"><use href="#i-copy"/></svg><svg class="i-done" aria-hidden="true"><use href="#i-check"/></svg>
           </button>
           </div>
@@ -116,40 +122,40 @@
           <div class="settle flex items-center justify-between gap-3 px-5 py-4" style="--i:0">
             <div>
               <h2 id="panel-title" class="text-[0.9375rem] font-semibold" data-i18n="panel_title">Ta strona na AWS</h2>
-              <p class="mt-0.5 text-[0.8125rem] text-fg" data-i18n="panel_sub">Zbudowałem ją sam: prywatny hosting, automatyczne wdrożenia, zero stałych kluczy.</p>
+              <p class="mt-0.5 text-[0.8125rem] text-fg" data-i18n="panel_sub">Zbudowałem ją sam: prywatny hosting, licznik odwiedzin i automatyczne wdrożenia.</p>
             </div>
-            <span class="inline-flex items-center gap-2 text-[0.8125rem] font-medium text-ok-text">
-              <span class="status-dot" aria-hidden="true"></span><span data-i18n="panel_status">Online</span>
+            <!-- Live health of the backend: set from the real API Gateway → Lambda → DynamoDB call below.
+                 Hidden with no JS and in local preview, where there is nothing real to report. -->
+            <span class="api-status inline-flex shrink-0 items-center gap-2 text-[0.8125rem] font-medium" data-api-status="pending" role="status" hidden>
+              <span class="status-dot" aria-hidden="true"></span><span data-api-label></span>
             </span>
           </div>
-          <dl>
+          <!-- From 768px the data rows sit open under the header; on phones they move into the disclosure, so the panel is one summary line until opened. -->
+          <dl class="hidden md:block">
             <div class="panel-row settle" style="--i:1">
               <dt data-i18n="row_commit">Commit</dt>
-              <dd><a class="text-link inline-flex items-center gap-1.5" data-deploy-link href="https://github.com/filekk/czepiel-dev/commit/__COMMIT_SHA__" target="_blank" rel="noreferrer"><svg class="h-3.5 w-3.5 text-muted" aria-hidden="true"><use href="#i-commit"/></svg><span data-deploy="sha">__COMMIT_SHORT__</span></a> <span class="whitespace-nowrap text-muted">· main</span></dd>
+              <dd><a class="text-link inline-flex items-center gap-1.5" data-deploy-link href="https://github.com/filekk/czepiel-dev/commit/__COMMIT_SHA__" target="_blank" rel="noreferrer"><svg class="h-3.5 w-3.5 text-muted" aria-hidden="true"><use href="#i-commit"/></svg><span data-deploy="sha">__COMMIT_SHORT__</span></a> <span class="whitespace-nowrap text-muted">· <span data-stamp="branch">__DEPLOY_BRANCH__</span></span></dd>
             </div>
-            <div class="panel-row settle hidden md:grid" style="--i:2">
+            <div class="panel-row settle" style="--i:2">
               <dt data-i18n="row_deployed">Wdrożono</dt>
               <dd><time data-deploy="time" datetime="__DEPLOYED_ISO__">__DEPLOYED_AT__</time></dd>
             </div>
-            <div class="panel-row" id="edge-row" hidden>
+            <div class="panel-row" data-edge-row hidden>
               <dt data-i18n="row_edge">Serwowane z</dt>
-              <dd><span id="edge-pop"></span> <span class="text-muted" id="edge-cache"></span></dd>
+              <dd data-edge></dd>
             </div>
-            <div class="panel-row settle" style="--i:3" id="visitors-row">
+            <!-- Visitor count: hidden until the API answers (no JS, local preview or failure = no row). -->
+            <div class="panel-row settle" style="--i:3" data-visitors-row hidden>
               <dt data-i18n="row_visitors">Odwiedziny</dt>
-              <dd><span class="tabular" id="visitor-count">—</span> <span class="text-muted">· DynamoDB</span></dd>
+              <dd><span class="visit-count tabular" data-visitors><span class="skeleton" aria-hidden="true"></span><span class="sr-only" data-i18n="loading">wczytywanie</span></span></dd>
             </div>
-            <div class="panel-row settle hidden md:grid" style="--i:4">
+            <div class="panel-row settle" style="--i:4">
               <dt data-i18n="row_origin">Źródło</dt>
-              <dd>S3 · eu-central-1</dd>
-            </div>
-            <div class="panel-row settle hidden md:grid" style="--i:5">
-              <dt data-i18n="row_pipeline">Pipeline</dt>
-              <dd class="font-sans">GitHub Actions → Terraform</dd>
+              <dd>S3 · <span data-stamp="bucketRegion">__BUCKET_REGION__</span></dd>
             </div>
           </dl>
 
-          <details id="arch" class="arch settle border-t border-line" style="--i:6">
+          <details id="arch" class="arch settle border-t border-line" style="--i:5">
             <summary class="flex min-h-[2.75rem] items-center justify-between gap-3 px-5 py-3 text-[0.8125rem] font-medium">
               <span class="arch-label" data-i18n="arch_title">Jak działa ta strona</span>
               <svg class="chev h-4 w-4 text-muted" aria-hidden="true"><use href="#i-chevron"/></svg>
@@ -157,44 +163,55 @@
             <div class="px-5 pb-5">
             <dl class="-mx-5 mb-4 border-b border-line md:hidden">
               <div class="panel-row">
+                <dt data-i18n="row_commit">Commit</dt>
+                <dd><a class="text-link inline-flex items-center gap-1.5" data-deploy-link href="https://github.com/filekk/czepiel-dev/commit/__COMMIT_SHA__" target="_blank" rel="noreferrer"><svg class="h-3.5 w-3.5 text-muted" aria-hidden="true"><use href="#i-commit"/></svg><span data-deploy="sha">__COMMIT_SHORT__</span></a> <span class="whitespace-nowrap text-muted">· <span data-stamp="branch">__DEPLOY_BRANCH__</span></span></dd>
+              </div>
+              <div class="panel-row">
                 <dt data-i18n="row_deployed">Wdrożono</dt>
                 <dd><time data-deploy="time" datetime="__DEPLOYED_ISO__">__DEPLOYED_AT__</time></dd>
               </div>
+              <div class="panel-row" data-edge-row hidden>
+                <dt data-i18n="row_edge">Serwowane z</dt>
+                <dd data-edge></dd>
+              </div>
+              <div class="panel-row" data-visitors-row hidden>
+                <dt data-i18n="row_visitors">Odwiedziny</dt>
+                <dd><span class="visit-count tabular" data-visitors><span class="skeleton" aria-hidden="true"></span><span class="sr-only" data-i18n="loading">wczytywanie</span></span></dd>
+              </div>
               <div class="panel-row">
                 <dt data-i18n="row_origin">Źródło</dt>
-                <dd>S3 · eu-central-1</dd>
-              </div>
-              <div class="panel-row">
-                <dt data-i18n="row_pipeline">Pipeline</dt>
-                <dd class="font-sans">GitHub Actions → Terraform</dd>
+                <dd>S3 · <span data-stamp="bucketRegion">__BUCKET_REGION__</span></dd>
               </div>
             </dl>
-            <p class="text-[0.8125rem] font-medium text-muted" id="lane-req" data-i18n="lane_request">Żądanie</p>
-            <div class="flow flow-request mt-1.5" role="group" aria-labelledby="lane-req">
-              <button type="button" class="node" data-node="browser" aria-pressed="false"><span data-i18n="n_browser">Przeglądarka</span><small>HTTPS</small></button>
-              <span class="wire" aria-hidden="true"></span>
-              <button type="button" class="node" data-node="cloudfront" aria-pressed="false"><span>CloudFront</span><small>TLS · ACM</small></button>
-              <span class="wire" aria-hidden="true"></span>
-              <button type="button" class="node" data-node="s3" aria-pressed="false"><span>S3</span><small>OAC</small></button>
+            <!-- One visit, two requests: the page (CloudFront → S3) and the counter (API Gateway → Lambda → DynamoDB) both start in the browser. -->
+            <p class="text-[0.8125rem] font-medium text-muted" id="lane-req" data-i18n="lane_request">Wizyta</p>
+            <div class="mt-1.5" role="group" aria-labelledby="lane-req">
+              <div class="flow flow-request">
+                <button type="button" class="node" data-node="browser" aria-pressed="false"><span data-i18n="n_browser">Przeglądarka</span><small>HTTPS</small></button>
+                <span class="wire" aria-hidden="true"></span>
+                <button type="button" class="node" data-node="cloudfront" aria-pressed="false"><span>CloudFront</span><small>TLS · ACM</small></button>
+                <span class="wire" aria-hidden="true"></span>
+                <button type="button" class="node" data-node="s3" aria-pressed="false"><span>S3</span><small>OAC</small></button>
+              </div>
+              <div class="flow-branch" aria-hidden="true"><span class="wire-down"></span><small>POST /count</small></div>
+              <div class="flow flow-counter">
+                <button type="button" class="node" data-node="apigw" aria-pressed="false"><span>API Gateway</span><small>HTTP API</small></button>
+                <span class="wire" aria-hidden="true"></span>
+                <button type="button" class="node" data-node="lambda" aria-pressed="false"><span>Lambda</span><small data-stamp="lambdaRuntime">__LAMBDA_RUNTIME__</small></button>
+                <span class="wire" aria-hidden="true"></span>
+                <button type="button" class="node" data-node="dynamodb" aria-pressed="false"><span>DynamoDB</span><small>on-demand</small></button>
+              </div>
             </div>
-            <p class="mt-3 text-[0.8125rem] font-medium text-muted" id="lane-cnt" data-i18n="lane_counter">Licznik</p>
-            <div class="flow flow-counter mt-1.5" role="group" aria-labelledby="lane-cnt">
-              <button type="button" class="node" data-node="apigw" aria-pressed="false"><span>API Gateway</span><small>HTTP v2</small></button>
-              <span class="wire" aria-hidden="true"></span>
-              <button type="button" class="node" data-node="lambda" aria-pressed="false"><span>Lambda</span><small>Python</small></button>
-              <span class="wire" aria-hidden="true"></span>
-              <button type="button" class="node" data-node="dynamodb" aria-pressed="false"><span>DynamoDB</span><small>NoSQL</small></button>
-            </div>
-            <p class="mt-3 text-[0.8125rem] font-medium text-muted" id="lane-dep" data-i18n="lane_deploy">Wdrożenie</p>
+            <p class="mt-4 text-[0.8125rem] font-medium text-muted" id="lane-dep" data-i18n="lane_deploy">Wdrożenie</p>
             <div class="flow flow-deploy mt-1.5" role="group" aria-labelledby="lane-dep">
-              <button type="button" class="node" data-node="push" aria-pressed="false"><span>git push</span><small>main</small></button>
+              <button type="button" class="node" data-node="push" aria-pressed="false"><span>git push</span><small data-stamp="branch">__DEPLOY_BRANCH__</small></button>
               <span class="wire" aria-hidden="true"></span>
               <button type="button" class="node" data-node="actions" aria-pressed="false"><span>Actions</span><small>OIDC</small></button>
               <span class="wire" aria-hidden="true"></span>
               <button type="button" class="node" data-node="terraform" aria-pressed="false"><span>Terraform</span><small>apply</small></button>
             </div>
             <p id="node-caption" class="mt-4 min-h-[3.75rem] rounded-lg bg-raised px-3 py-2.5 text-[0.8125rem] leading-relaxed text-muted" aria-live="polite" data-i18n="cap_default">
-              Prywatny bucket S3 serwowany globalnie przez CloudFront, a licznik odwiedzin działa serverless na API Gateway, Lambdzie i DynamoDB. Każdy push na main uruchamia Terraform automatycznie. Wybierz element, aby zobaczyć szczegóły.
+              Jedna wizyta to dwa żądania: strona z CloudFront i licznik z API Gateway. Wybierz element, aby zobaczyć, co robi.
             </p>
             </div>
           </details>
@@ -219,16 +236,13 @@
             <div class="md:col-span-8">
               <h3 class="text-2xl font-semibold tracking-[-0.02em]">Avida · AI CFO</h3>
               <p class="mt-1.5 text-[0.9375rem] text-muted md:hidden">Collabothon 2026 · Commerzbank × Red Hat · 48 h</p>
-              <p class="mt-3 text-[0.9375rem] font-medium" data-i18n="avida_lead">Team lead · cały backend · 109 testów · demo na scenie</p>
+              <p class="mt-3 text-[0.9375rem] font-medium"><span data-i18n="avida_lead_a">Team lead · cały backend</span> · <a class="text-link" href="https://github.com/filekk/avida-cfo/tree/main/backend/tests" target="_blank" rel="noreferrer" data-i18n="avida_lead_tests">109 testów</a> · <span data-i18n="avida_lead_b">demo na scenie</span></p>
               <p class="mt-3 max-w-[40rem] text-[1.0625rem] leading-relaxed text-muted" data-i18n="avida_desc">
-                AI CFO dla małych i średnich firm: czyta maile i umowy, wcześnie wykrywa ryzyka płynności i przygotowuje gotowe odpowiedzi, a decyzję podejmuje właściciel.
+                AI CFO dla małych i średnich firm: czyta maile i umowy, wcześnie wykrywa ryzyka płynności i przygotowuje gotowe odpowiedzi, a decyzję podejmuje właściciel. Zbudowany w czteroosobowym zespole Karkonosh; backend to łańcuch trzech agentów: analityka, prawnika i negocjatora.
               </p>
-              <p class="mt-3 max-w-[40rem] text-[1.0625rem] leading-relaxed" data-i18n="avida_mine">
-                Czteroosobowy zespół Karkonosh. Backend orkiestruje łańcuch agentów Analyst → Legal → Negotiator, a projekt prezentowałem przed jury.
-              </p>
-              <div class="mt-5 flex flex-wrap gap-2">
-                <span class="chip">FastAPI</span><span class="chip">IBM Granite 3.3 8B</span><span class="chip">vLLM · llm-d</span><span class="chip">OpenShift AI</span><span class="chip">MLflow</span>
-              </div>
+              <ul class="mt-5 flex flex-wrap gap-2" aria-label="Technologie (linki do kodu na GitHubie)" data-i18n-aria="stack_aria">
+                <li><a class="chip chip-link" href="https://github.com/filekk/avida-cfo/tree/main/backend/app" target="_blank" rel="noreferrer">FastAPI<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li><li><a class="chip chip-link" href="https://github.com/filekk/avida-cfo/blob/main/deploy/model/granite-8b.yaml" target="_blank" rel="noreferrer">IBM Granite 3.3 8B<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li><li><a class="chip chip-link" href="https://github.com/filekk/avida-cfo/tree/main/deploy/model" target="_blank" rel="noreferrer">vLLM · llm-d<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li><li><a class="chip chip-link" href="https://github.com/filekk/avida-cfo/tree/main/deploy" target="_blank" rel="noreferrer">OpenShift AI<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li><li><a class="chip chip-link" href="https://github.com/filekk/avida-cfo/blob/main/deploy/mlflow.yaml" target="_blank" rel="noreferrer">MLflow<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+              </ul>
               <a class="text-link mt-6 inline-flex items-center gap-1.5 text-[0.9375rem] font-medium" href="https://github.com/filekk/avida-cfo" target="_blank" rel="noreferrer">
                 <svg class="h-4 w-4" aria-hidden="true"><use href="#i-github"/></svg>filekk/avida-cfo<svg class="h-3.5 w-3.5 text-muted" aria-hidden="true"><use href="#i-arrow"/></svg>
               </a>
@@ -246,18 +260,18 @@
               <h3 class="text-2xl font-semibold tracking-[-0.02em]">czepiel.dev</h3>
               <p class="mt-1.5 text-[0.9375rem] text-muted md:hidden">Cloud Resume Challenge · AWS · <span data-i18n="in_production">w produkcji</span></p>
               <p class="mt-3 max-w-[40rem] text-[1.0625rem] leading-relaxed text-muted" data-i18n="cz_desc">
-                Moje podejście do Cloud Resume Challenge. Prywatny bucket S3 czyta wyłącznie CloudFront (OAC), licznik odwiedzin działa w architekturze serverless przez API Gateway, Lambdę (Python) i DynamoDB, GitHub Actions loguje się do AWS przez OIDC bez stałych kluczy, a stan Terraforma leży zdalnie w S3.
+                Moje podejście do Cloud Resume Challenge: strona, którą właśnie czytasz. Hosting, licznik odwiedzin z własnym API i automatyczne wdrożenia zbudowałem na AWS w całości jako kod, bez serwerów do utrzymania i bez haseł w repozytorium.
               </p>
-              <div class="mt-5 flex flex-wrap gap-2">
-                <span class="chip">Terraform</span><span class="chip">S3</span><span class="chip">CloudFront</span><span class="chip">API Gateway</span><span class="chip">Lambda</span><span class="chip">DynamoDB</span><span class="chip">GitHub Actions</span><span class="chip">Tailwind CSS</span>
-              </div>
+              <ul class="mt-5 flex flex-wrap gap-2" aria-label="Technologie (linki do kodu na GitHubie)" data-i18n-aria="stack_aria">
+                <li><a class="chip chip-link" href="https://github.com/filekk/czepiel-dev/tree/main/infra" target="_blank" rel="noreferrer">Terraform<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li><li><a class="chip chip-link" href="https://github.com/filekk/czepiel-dev/blob/main/infra/main.tf" target="_blank" rel="noreferrer">CloudFront · S3<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li><li><a class="chip chip-link" href="https://github.com/filekk/czepiel-dev/blob/main/infra/main.tf" target="_blank" rel="noreferrer">API Gateway<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li><li><a class="chip chip-link" href="https://github.com/filekk/czepiel-dev/blob/main/backend/lambda_function.py" target="_blank" rel="noreferrer">Lambda · DynamoDB<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li><li><a class="chip chip-link" href="https://github.com/filekk/czepiel-dev/blob/main/.github/workflows/deploy.yml" target="_blank" rel="noreferrer">GitHub Actions<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+              </ul>
               <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-[0.9375rem]">
                 <a class="text-link inline-flex items-center gap-1.5 font-medium" href="https://github.com/filekk/czepiel-dev" target="_blank" rel="noreferrer">
                   <svg class="h-4 w-4" aria-hidden="true"><use href="#i-github"/></svg>filekk/czepiel-dev<svg class="h-3.5 w-3.5 text-muted" aria-hidden="true"><use href="#i-arrow"/></svg>
                 </a>
                 <a class="text-link font-medium" href="#panel" data-open-arch data-i18n="cz_live">Zobacz panel na żywo</a>
-                <span class="text-muted" data-i18n="cz_blog">Wpis o budowie na dev.to: wkrótce</span>
               </div>
+              <p class="mt-2 text-[0.9375rem] text-muted" data-i18n="cz_blog">Wpis o budowie na dev.to: wkrótce</p>
             </div>
           </li>
 
@@ -286,7 +300,7 @@
                 <div>
                   <h4 class="text-lg font-semibold">Junior IT Support &amp; Systems Intern</h4>
                   <p class="text-[0.9375rem] text-muted" data-i18n="ksiaznica">Książnica Karkonoska · Jelenia Góra · praktyka</p>
-                  <p class="mt-2 max-w-[40rem] leading-relaxed" data-i18n="int2">Utrzymanie i aktualizacja oprogramowania systemowego, praca z bazami danych i wsparcie IT dla pracowników.</p>
+                  <p class="mt-2 max-w-[40rem] leading-relaxed text-muted" data-i18n="int2">Utrzymanie i aktualizacja oprogramowania systemowego, praca z bazami danych i wsparcie IT dla pracowników.</p>
                 </div>
               </li>
               <li class="grid gap-1 border-t border-line py-6 sm:grid-cols-[9rem_1fr] sm:gap-6">
@@ -294,7 +308,7 @@
                 <div>
                   <h4 class="text-lg font-semibold">IT Support &amp; Hardware Intern</h4>
                   <p class="text-[0.9375rem] text-muted" data-i18n="ksiaznica2">Książnica Karkonoska · Jelenia Góra · praktyka</p>
-                  <p class="mt-2 max-w-[40rem] leading-relaxed" data-i18n="int1">Diagnostyka i naprawa sprzętu oraz sieci, konfiguracja stanowisk i urządzeń peryferyjnych.</p>
+                  <p class="mt-2 max-w-[40rem] leading-relaxed text-muted" data-i18n="int1">Diagnostyka i naprawa sprzętu oraz sieci, konfiguracja stanowisk i urządzeń peryferyjnych.</p>
                 </div>
               </li>
             </ol>
@@ -335,7 +349,7 @@
                 <div>
                   <h4 class="text-lg font-semibold" data-i18n="ldi_title">Wolontariusz, organizator · Łódzkie Dni Informatyki 2026</h4>
                   <p class="text-[0.9375rem] text-muted" data-i18n="ldi_org">Łódzki Klaster ICT · Politechnika Łódzka</p>
-                  <p class="mt-2 max-w-[40rem] leading-relaxed" data-i18n="ldi_desc">Wsparcie organizacyjne podczas 10. edycji Łódzkich Dni Informatyki.</p>
+                  <p class="mt-2 max-w-[40rem] leading-relaxed text-muted" data-i18n="ldi_desc">Wsparcie organizacyjne podczas 10. edycji Łódzkich Dni Informatyki.</p>
                 </div>
               </li>
             </ol>
@@ -349,33 +363,29 @@
       <div class="container-page">
         <h2 id="skills-title" class="section-title" data-i18n="skills_title">Umiejętności</h2>
         <div class="mt-12 grid grid-cols-2 gap-x-6 gap-y-10 sm:gap-x-10 lg:grid-cols-4">
-          <div class="flex flex-col border-t border-line-strong pt-5">
+          <div class="border-t border-line-strong pt-5">
             <h3 class="font-semibold" data-i18n="sk_cloud">Chmura · AWS</h3>
             <ul class="mb-5 mt-4 space-y-2 text-muted">
               <li>S3, CloudFront, ACM</li><li>IAM, VPC</li><li>EC2, Lambda, DynamoDB</li>
             </ul>
-            <p class="mt-auto border-t border-line pt-3 text-[0.9375rem]"><span class="text-muted" data-i18n="sk_proof">Pokazane w:</span> <a class="text-link" href="https://www.credly.com/badges/49116c60-005f-4b99-bd33-87f067e0293f/public_url" target="_blank" rel="noreferrer">SAA-C03</a>, <a class="text-link" href="#proj-czepiel">czepiel.dev</a></p>
           </div>
-          <div class="flex flex-col border-t border-line-strong pt-5">
+          <div class="border-t border-line-strong pt-5">
             <h3 class="font-semibold">IaC · CI/CD</h3>
             <ul class="mb-5 mt-4 space-y-2 text-muted">
               <li>Terraform</li><li>GitHub Actions</li><li>Git</li>
             </ul>
-            <p class="mt-auto border-t border-line pt-3 text-[0.9375rem]"><span class="text-muted" data-i18n="sk_proof">Pokazane w:</span> <a class="text-link" href="#proj-czepiel">czepiel.dev</a></p>
           </div>
-          <div class="flex flex-col border-t border-line-strong pt-5">
+          <div class="border-t border-line-strong pt-5">
             <h3 class="font-semibold">AI</h3>
             <ul class="mb-5 mt-4 space-y-2 text-muted">
               <li>LLM / Generative AI</li><li>Python, FastAPI</li><li>vLLM, OpenShift AI</li><li>MLflow</li>
             </ul>
-            <p class="mt-auto border-t border-line pt-3 text-[0.9375rem]"><span class="text-muted" data-i18n="sk_proof">Pokazane w:</span> <a class="text-link" href="#proj-avida">Avida</a></p>
           </div>
-          <div class="flex flex-col border-t border-line-strong pt-5">
+          <div class="border-t border-line-strong pt-5">
             <h3 class="font-semibold" data-i18n="sk_sys">Systemy i kod</h3>
             <ul class="mb-5 mt-4 space-y-2 text-muted">
               <li>Linux, Bash</li><li>C++17</li><li>SQL</li>
             </ul>
-            <p class="mt-auto border-t border-line pt-3 text-[0.9375rem]"><span class="text-muted" data-i18n="sk_proof">Pokazane w:</span> <a class="text-link" href="#exp-tech" data-i18n="sys_proof">technikum, praktyki</a></p>
           </div>
         </div>
 
@@ -400,7 +410,7 @@
           <a class="btn btn-primary h-12 flex-1 justify-center px-5 text-base sm:flex-none" href="mailto:filip.czepiel@gmail.com">
             <svg aria-hidden="true"><use href="#i-mail"/></svg>filip.czepiel@gmail.com
           </a>
-          <button type="button" class="btn btn-icon h-12 w-12" data-copy="filip.czepiel@gmail.com" aria-label="Kopiuj adres e-mail: filip.czepiel@gmail.com" data-i18n-aria="copy_aria" title="filip.czepiel@gmail.com">
+          <button type="button" class="btn btn-icon h-12 w-12" data-copy aria-label="Kopiuj adres e-mail" data-i18n-aria="copy_aria" data-tip="Kopiuj adres" data-i18n-tip="copy_tip">
             <svg class="i-idle" aria-hidden="true"><use href="#i-copy"/></svg><svg class="i-done" aria-hidden="true"><use href="#i-check"/></svg>
           </button>
           </div>
@@ -420,8 +430,8 @@
 
   <footer class="border-t border-line">
     <div class="container-page flex flex-col gap-3 py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
-      <p>© 2026 Filip Czepiel</p>
-      <p><a class="text-link text-muted hover:text-fg" href="https://github.com/filekk/czepiel-dev" target="_blank" rel="noreferrer" data-i18n="footer_src">Kod źródłowy</a></p>
+      <p>© <span data-year>2026</span> Filip Czepiel</p>
+      <p class="flex flex-wrap gap-x-6 gap-y-2"><a class="text-link text-muted hover:text-fg" href="mailto:filip.czepiel@gmail.com">filip.czepiel@gmail.com</a><a class="text-link text-muted hover:text-fg" href="https://github.com/filekk/czepiel-dev" target="_blank" rel="noreferrer" data-i18n="footer_src">Kod źródłowy</a></p>
     </div>
   </footer>
 
@@ -431,33 +441,36 @@
         pl: {
           skip: "Przejdź do treści", home_aria: "czepiel.dev, początek strony", nav_aria: "Główna",
           nav_projects: "Projekty", nav_exp: "Doświadczenie", nav_skills: "Umiejętności", nav_contact: "Kontakt",
-          status: "Staż · lato 2027 · Cloud / DevOps / AI",
-          positioning: "Buduję infrastrukturę chmurową na AWS i zmierzam w stronę AI Engineering i MLOps.",
+          status: "Szukam stażu na lato 2027",
+          role_focus: "Infrastruktura AI i MLOps",
+          positioning: "Buduję i automatyzuję infrastrukturę na AWS jako kod, a teraz przenoszę to doświadczenie na serwowanie modeli językowych.",
           meta_uni: "Politechnika Łódzka · Informatyka Stosowana",
           cta_email: "Napisz do mnie", cv_line: "CV: wkrótce do pobrania",
           copy_fail: "Nie udało się skopiować. Adres:",
-          copy_aria: "Kopiuj adres e-mail: filip.czepiel@gmail.com", copied: "Skopiowano adres e-mail",
+          copy_aria: "Kopiuj adres e-mail", copied: "Skopiowano adres e-mail",
           doc_desc: "Filip Czepiel: student Informatyki Stosowanej na Politechnice Łódzkiej, AWS Certified Solutions Architect – Associate. Szukam stażu na lato 2027: Cloud, DevOps, AI Engineering / MLOps.",
-          panel_title: "Ta strona na AWS", panel_sub: "Zbudowałem ją sam: prywatny hosting, automatyczne wdrożenia, zero stałych kluczy.", panel_status: "Online",
-          row_commit: "Commit", row_deployed: "Wdrożono", row_visitors: "Odwiedziny", row_origin: "Źródło", row_pipeline: "Pipeline",
-          arch_title: "Jak działa ta strona", lane_request: "Żądanie", lane_counter: "Licznik", lane_deploy: "Wdrożenie",
-          n_browser: "Przeglądarka", row_edge: "Serwowane z",
-          cap_default: "Prywatny bucket S3 serwowany globalnie przez CloudFront, a licznik odwiedzin działa serverless na API Gateway, Lambdzie i DynamoDB. Każdy push na main uruchamia Terraform automatycznie. Wybierz element, aby zobaczyć szczegóły.",
-          cap_browser: "Twoja przeglądarka łączy się po HTTPS z najbliższym punktem brzegowym CloudFront, nie z serwerem w jednym regionie.",
+          panel_title: "Ta strona na AWS", panel_sub: "Zbudowałem ją sam: prywatny hosting, licznik odwiedzin i automatyczne wdrożenia.", status_ok: "Online", status_pending: "Łączenie…", status_fail: "API niedostępne",
+          row_commit: "Commit", row_deployed: "Wdrożono", row_visitors: "Odwiedziny", row_origin: "Źródło",
+          arch_title: "Jak działa ta strona", lane_request: "Wizyta", lane_deploy: "Wdrożenie",
+          n_browser: "Przeglądarka", row_edge: "Serwowane z", loading: "wczytywanie", copy_tip: "Kopiuj adres",
+          cache_hit: "z cache", cache_miss: "prosto z S3",
+          stack_aria: "Technologie (linki do kodu na GitHubie)",
+          cap_default: "Jedna wizyta to dwa żądania: strona z CloudFront i licznik z API Gateway. Wybierz element, aby zobaczyć, co robi.",
+          cap_browser: "Twoja przeglądarka pobiera stronę po HTTPS z najbliższego punktu CloudFront, a potem jednym żądaniem POST /count podbija licznik odwiedzin.",
           cap_cloudfront: "CloudFront serwuje stronę z cache na brzegu sieci. Certyfikat TLS dla czepiel.dev pochodzi z ACM (us-east-1).",
-          cap_s3: "Bucket S3 w eu-central-1 jest w pełni prywatny. Odczyt ma tylko CloudFront, dzięki Origin Access Control.",
-          cap_apigw: "HTTP API Gateway v2 przyjmuje żądania POST /count z czepiel.dev (zabezpieczone regułami CORS) i przekazuje je do funkcji Lambda.",
-          cap_lambda: "Bezserwerowa funkcja w Pythonie (boto3) wykonuje atomowy inkrement w bazie z uprawnieniami IAM ograniczonymi do jednej tabeli.",
-          cap_dynamodb: "Tabela NoSQL w trybie on-demand (eu-central-1) trwale przechowuje licznik odwiedzin bez stałych kosztów utrzymania.",
+          cap_s3: "Bucket S3 ({bucketRegion}) jest w pełni prywatny. Odczyt ma tylko CloudFront, dzięki Origin Access Control.",
+          cap_apigw: "HTTP API Gateway przyjmuje POST /count i przekazuje je do Lambdy. CORS dopuszcza wywołania z przeglądarki tylko z czepiel.dev, a limit żądań ogranicza, jak szybko ktokolwiek może podbić licznik.",
+          cap_lambda: "Bezserwerowa funkcja ({lambdaRuntime}, boto3) wykonuje atomowy inkrement w bazie z uprawnieniami IAM ograniczonymi do jednej tabeli.",
+          cap_dynamodb: "Tabela DynamoDB w trybie on-demand ({tableRegion}) przechowuje licznik i kosztuje tylko wtedy, gdy ktoś odwiedza stronę.",
           cap_push: "Każdy push na gałąź main uruchamia pipeline. Bez ręcznego wgrywania plików.",
           cap_actions: "GitHub Actions loguje się do AWS przez OIDC (krótkotrwała rola IAM, zero stałych kluczy) i buduje CSS.",
           cap_terraform: "Terraform (stan zdalny w S3) aplikuje infrastrukturę, potem s3 sync publikuje pliki i unieważnia cache CloudFront.",
           proj_title: "Projekty", proj_lede: "Rzeczy, które naprawdę działają, oraz to, co buduję przed sezonem staży.",
-          avida_desc: "AI CFO dla małych i średnich firm: czyta maile i umowy, wcześnie wykrywa ryzyka płynności i przygotowuje gotowe odpowiedzi, a decyzję podejmuje właściciel.", avida_lead: "Team lead · cały backend · 109 testów · demo na scenie",
-          avida_mine: "Czteroosobowy zespół Karkonosh. Backend orkiestruje łańcuch agentów Analyst → Legal → Negotiator, a projekt prezentowałem przed jury.",
+          avida_desc: "AI CFO dla małych i średnich firm: czyta maile i umowy, wcześnie wykrywa ryzyka płynności i przygotowuje gotowe odpowiedzi, a decyzję podejmuje właściciel. Zbudowany w czteroosobowym zespole Karkonosh; backend to łańcuch trzech agentów: analityka, prawnika i negocjatora.", avida_lead_a: "Team lead · cały backend", avida_lead_tests: "109 testów", avida_lead_b: "demo na scenie",
+         
           cert_aria: "AWS Certified Solutions Architect – Associate, zweryfikuj na Credly", cert_verify: "Zweryfikuj na Credly",
           in_production: "w produkcji",
-          cz_desc: "Moje podejście do Cloud Resume Challenge. Prywatny bucket S3 czyta wyłącznie CloudFront (OAC), licznik odwiedzin działa w architekturze serverless przez API Gateway, Lambdę (Python) i DynamoDB, GitHub Actions loguje się do AWS przez OIDC bez stałych kluczy, a stan Terraforma leży zdalnie w S3.", cz_live: "Zobacz panel na żywo",
+          cz_desc: "Moje podejście do Cloud Resume Challenge: strona, którą właśnie czytasz. Hosting, licznik odwiedzin z własnym API i automatyczne wdrożenia zbudowałem na AWS w całości jako kod, bez serwerów do utrzymania i bez haseł w repozytorium.", cz_live: "Zobacz panel na żywo",
           cz_blog: "Wpis o budowie na dev.to: wkrótce",
           next_projects: "Dwa kolejne projekty w drodze: jeden w budowie, jeden planowany.",
           exp_title: "Doświadczenie i edukacja", exp_lede: "Praktyki w IT, certyfikat AWS i studia na Politechnice Łódzkiej.",
@@ -471,7 +484,7 @@
           d_int1: "lis – gru 2023",
           int1: "Diagnostyka i naprawa sprzętu oraz sieci, konfiguracja stanowisk i urządzeń peryferyjnych.",
           d_tech: "2021 – 2026", tech_title: "Technik Programista", tech_org: "Zespół Szkół Elektronicznych, Jelenia Góra · pełny tytuł zawodowy",
-          skills_title: "Umiejętności", sk_cloud: "Chmura · AWS", sk_sys: "Systemy i kod", sk_proof: "Pokazane w:", sys_proof: "technikum, praktyki",
+          skills_title: "Umiejętności", sk_cloud: "Chmura · AWS", sk_sys: "Systemy i kod",
           langs_title: "Języki", l_pl: "Polski", l_pl_lvl: "ojczysty", l_en: "Angielski", l_en_lvl: "biegły, zawodowy", l_de: "Niemiecki", l_de_lvl: "podstawowy",
           contact_title: "Szukasz stażysty na lato 2027?", contact_lede: "Cloud, DevOps, AI Engineering lub MLOps. Napisz, porozmawiajmy.",
           footer_src: "Kod źródłowy",
@@ -480,33 +493,36 @@
         en: {
           skip: "Skip to content", home_aria: "czepiel.dev, back to top", nav_aria: "Main",
           nav_projects: "Projects", nav_exp: "Experience", nav_skills: "Skills", nav_contact: "Contact",
-          status: "Summer 2027 intern · Cloud / DevOps / AI",
-          positioning: "I build cloud infrastructure on AWS, and I'm heading toward AI engineering and MLOps.",
+          status: "Looking for a summer 2027 internship",
+          role_focus: "AI infrastructure & MLOps",
+          positioning: "I build and automate infrastructure on AWS as code, and I'm now taking that into serving language models.",
           meta_uni: "Lodz University of Technology · Applied Computer Science",
           cta_email: "Email me", cv_line: "CV: available to download soon",
           copy_fail: "Couldn't copy. The address is:",
-          copy_aria: "Copy email address: filip.czepiel@gmail.com", copied: "Email address copied",
+          copy_aria: "Copy email address", copied: "Email address copied",
           doc_desc: "Filip Czepiel: Applied Computer Science student at Lodz University of Technology, AWS Certified Solutions Architect – Associate. Looking for a summer 2027 internship: Cloud, DevOps, AI engineering / MLOps.",
-          panel_title: "This site on AWS", panel_sub: "I built it myself: private hosting, automatic deploys, no long-lived keys.", panel_status: "Online",
-          row_commit: "Commit", row_deployed: "Deployed", row_visitors: "Visitors", row_origin: "Origin", row_pipeline: "Pipeline",
-          arch_title: "How this site runs", lane_request: "Request", lane_counter: "Counter", lane_deploy: "Deploy",
-          n_browser: "Browser", row_edge: "Served from",
-          cap_default: "A private S3 bucket served worldwide through CloudFront, with a serverless visitor counter on API Gateway, Lambda and DynamoDB. Every push to main runs Terraform automatically. Pick a step to see what it does.",
-          cap_browser: "Your browser connects over HTTPS to the nearest CloudFront edge location, not to a server in one region.",
+          panel_title: "This site on AWS", panel_sub: "I built it myself: private hosting, a visitor counter and automatic deploys.", status_ok: "Online", status_pending: "Connecting…", status_fail: "API unavailable",
+          row_commit: "Commit", row_deployed: "Deployed", row_visitors: "Visitors", row_origin: "Origin",
+          arch_title: "How this site runs", lane_request: "A visit", lane_deploy: "Deploy",
+          n_browser: "Browser", row_edge: "Served from", loading: "loading", copy_tip: "Copy address",
+          cache_hit: "from cache", cache_miss: "straight from S3",
+          stack_aria: "Technologies (links to the code on GitHub)",
+          cap_default: "One visit makes two requests: the page from CloudFront and the count from API Gateway. Pick a step to see what it does.",
+          cap_browser: "Your browser fetches the page over HTTPS from the nearest CloudFront edge, then sends one POST /count request to bump the visitor count.",
           cap_cloudfront: "CloudFront serves the page from its edge cache. The TLS certificate for czepiel.dev comes from ACM (us-east-1).",
-          cap_s3: "The S3 bucket in eu-central-1 is fully private. Only CloudFront can read it, through Origin Access Control.",
-          cap_apigw: "HTTP API Gateway v2 accepts POST /count requests from czepiel.dev (protected by CORS) and proxies them to Lambda.",
-          cap_lambda: "A serverless Python (boto3) function performs an atomic increment with IAM permissions scoped to a single table.",
-          cap_dynamodb: "An on-demand NoSQL table (eu-central-1) persists the visitor count with zero idle server cost.",
+          cap_s3: "The S3 bucket ({bucketRegion}) is fully private. Only CloudFront can read it, through Origin Access Control.",
+          cap_apigw: "An HTTP API Gateway takes POST /count and hands it to Lambda. CORS only lets browsers call it from czepiel.dev, and a rate limit caps how fast anyone can bump the count.",
+          cap_lambda: "A serverless function ({lambdaRuntime}, boto3) performs an atomic increment with IAM permissions scoped to a single table.",
+          cap_dynamodb: "An on-demand DynamoDB table ({tableRegion}) stores the count and only costs anything when someone visits.",
           cap_push: "Every push to the main branch starts the pipeline. No manual uploads.",
           cap_actions: "GitHub Actions signs in to AWS via OIDC (a short-lived IAM role, no long-lived keys) and builds the CSS.",
           cap_terraform: "Terraform (remote state in S3) applies the infrastructure, then s3 sync publishes the files and invalidates the CloudFront cache.",
           proj_title: "Projects", proj_lede: "Things that actually run, and what I'm building before internship season.",
-          avida_desc: "An AI CFO for small and medium businesses: it reads emails and contracts, spots cash-flow risks early and drafts ready-to-send replies, while the owner makes the call.", avida_lead: "Team lead · entire backend · 109 tests · live demo on stage",
-          avida_mine: "Karkonosh, a team of four. The backend orchestrates an Analyst → Legal → Negotiator agent chain, and I pitched the project to the jury.",
+          avida_desc: "An AI CFO for small and medium businesses: it reads emails and contracts, spots cash-flow risks early and drafts ready-to-send replies, while the owner makes the call. Built by Karkonosh, a team of four; the backend chains three agents: an analyst, a legal reviewer and a negotiator.", avida_lead_a: "Team lead · entire backend", avida_lead_tests: "109 tests", avida_lead_b: "live demo on stage",
+         
           cert_aria: "AWS Certified Solutions Architect – Associate, verify on Credly", cert_verify: "Verify on Credly",
           in_production: "in production",
-          cz_desc: "My take on the Cloud Resume Challenge. A private S3 bucket is read only by CloudFront (OAC), the visitor counter runs serverless through API Gateway, Lambda (Python) and DynamoDB, GitHub Actions signs in to AWS via OIDC with no stored keys, and Terraform state lives remotely in S3.", cz_live: "See the live panel",
+          cz_desc: "My take on the Cloud Resume Challenge: the page you're reading. I built the hosting, a visitor counter with its own API and automatic deploys on AWS, all as code, with no servers to maintain and no passwords in the repo.", cz_live: "See the live panel",
           cz_blog: "Build write-up on dev.to: coming soon",
           next_projects: "Two more projects on the way: one in progress, one planned.",
           exp_title: "Experience & education", exp_lede: "IT internships, the AWS certification and engineering studies at Lodz University of Technology.",
@@ -514,13 +530,13 @@
           d_ldi: "Nov 2026", ldi_title: "Volunteer, organizer · Łódź IT Days 2026 (ŁDI)", ldi_org: "Łódź ICT Cluster · Lodz University of Technology",
           ldi_desc: "Organizational support during the 10th edition of Łódź IT Days.",
           d_aws: "Oct 2026", aws_org: "Amazon Web Services · SAA-C03 · valid until 2029",
-          d_pl: "Oct 2026 – 2030", pl_title: "Lodz University of Technology, Applied Computer Science", pl_org: "Faculty of FTIMS · BEng · in progress",
+          d_pl: "Oct 2026 – 2030", pl_title: "Lodz University of Technology, Applied Computer Science", pl_org: "FTIMS · BEng · in progress",
           d_int2: "Feb – Mar 2025", ksiaznica: "Książnica Karkonoska library · Jelenia Góra · internship", ksiaznica2: "Książnica Karkonoska library · Jelenia Góra · internship",
           int2: "Maintained and updated system software, worked with databases and supported staff with IT.",
           d_int1: "Nov – Dec 2023",
           int1: "Diagnosed and fixed hardware and network issues, set up workstations and peripherals.",
           d_tech: "2021 – 2026", tech_title: "Programmer Technician", tech_org: "Technical School of Electronics, Jelenia Góra · full vocational title",
-          skills_title: "Skills", sk_cloud: "Cloud · AWS", sk_sys: "Systems & code", sk_proof: "Shown in:", sys_proof: "technical school, internships",
+          skills_title: "Skills", sk_cloud: "Cloud · AWS", sk_sys: "Systems & code",
           langs_title: "Languages", l_pl: "Polish", l_pl_lvl: "native", l_en: "English", l_en_lvl: "full professional", l_de: "German", l_de_lvl: "basic",
           contact_title: "Hiring a summer 2027 intern?", contact_lede: "Cloud, DevOps, AI engineering or MLOps. Drop me a line.",
           footer_src: "Source code",
@@ -538,6 +554,87 @@
       var label = document.getElementById("lang-label");
       var caption = document.getElementById("node-caption");
 
+      // Stamped by CI at deploy time from the workflow and Terraform outputs read back from the
+      // deployed resources (see .github/workflows/deploy.yml). Nothing here is typed in by hand:
+      // if a value isn't stamped (local preview), the panel says so instead of guessing.
+      var STAMP = {
+        branch: "__DEPLOY_BRANCH__",
+        bucketRegion: "__BUCKET_REGION__",
+        tableRegion: "__TABLE_REGION__",
+        lambdaRuntime: "__LAMBDA_RUNTIME__",
+        apiEndpoint: "__API_ENDPOINT__"
+      };
+      function isStamped(k) { return STAMP[k].indexOf("__") !== 0; }
+      function stampValue(k) { return isStamped(k) ? STAMP[k] : (k === "lambdaRuntime" ? "Python" : t[lang].local); }
+      // Dictionary text with {stamp} tokens filled in.
+      function tx(key) {
+        return t[lang][key].replace(/\{(\w+)\}/g, function (m, k) { return STAMP[k] ? stampValue(k) : m; });
+      }
+      function renderStamps() {
+        document.querySelectorAll("[data-stamp]").forEach(function (el) {
+          var k = el.getAttribute("data-stamp");
+          if (k === "branch" && !isStamped(k) && el.tagName !== "SMALL") { el.parentNode.hidden = true; return; }
+          el.textContent = stampValue(k);
+          el.classList.toggle("font-sans", !isStamped(k) && k !== "lambdaRuntime");
+        });
+      }
+      var visits = null;
+      var apiState = null;   // null = nothing to report (local preview / no API); "pending" | "ok" | "fail"
+      function renderApiStatus() {
+        var el = document.querySelector("[data-api-status]");
+        if (!apiState) { el.hidden = true; return; }
+        el.hidden = false;
+        el.setAttribute("data-api-status", apiState);
+        el.querySelector("[data-api-label]").textContent = t[lang]["status_" + apiState];
+      }
+      function setApi(state) { apiState = state; renderApiStatus(); }
+      var edge = null;
+      var CITIES = {
+        WAW: ["Warszawa", "Warsaw"], FRA: ["Frankfurt", "Frankfurt"], BER: ["Berlin", "Berlin"], TXL: ["Berlin", "Berlin"],
+        MUC: ["Monachium", "Munich"], HAM: ["Hamburg", "Hamburg"], DUS: ["Düsseldorf", "Düsseldorf"], PRG: ["Praga", "Prague"],
+        VIE: ["Wiedeń", "Vienna"], BUD: ["Budapeszt", "Budapest"], AMS: ["Amsterdam", "Amsterdam"], BRU: ["Bruksela", "Brussels"],
+        CPH: ["Kopenhaga", "Copenhagen"], ARN: ["Sztokholm", "Stockholm"], OSL: ["Oslo", "Oslo"], HEL: ["Helsinki", "Helsinki"],
+        LHR: ["Londyn", "London"], MAN: ["Manchester", "Manchester"], DUB: ["Dublin", "Dublin"], CDG: ["Paryż", "Paris"],
+        MRS: ["Marsylia", "Marseille"], ZRH: ["Zurych", "Zurich"], MXP: ["Mediolan", "Milan"], FCO: ["Rzym", "Rome"],
+        PMO: ["Palermo", "Palermo"], MAD: ["Madryt", "Madrid"], BCN: ["Barcelona", "Barcelona"], LIS: ["Lizbona", "Lisbon"],
+        ATH: ["Ateny", "Athens"], OTP: ["Bukareszt", "Bucharest"], SOF: ["Sofia", "Sofia"], ZAG: ["Zagrzeb", "Zagreb"],
+        TLV: ["Tel Awiw", "Tel Aviv"], IAD: ["Ashburn", "Ashburn"], JFK: ["Nowy Jork", "New York"], EWR: ["Newark", "Newark"],
+        BOS: ["Boston", "Boston"], ORD: ["Chicago", "Chicago"], ATL: ["Atlanta", "Atlanta"], MIA: ["Miami", "Miami"],
+        DFW: ["Dallas", "Dallas"], DEN: ["Denver", "Denver"], LAX: ["Los Angeles", "Los Angeles"], SFO: ["San Francisco", "San Francisco"],
+        SEA: ["Seattle", "Seattle"], YYZ: ["Toronto", "Toronto"], YUL: ["Montreal", "Montreal"], GRU: ["São Paulo", "São Paulo"],
+        NRT: ["Tokio", "Tokyo"], ICN: ["Seul", "Seoul"], SIN: ["Singapur", "Singapore"], HKG: ["Hongkong", "Hong Kong"],
+        BOM: ["Bombaj", "Mumbai"], DEL: ["Delhi", "Delhi"], SYD: ["Sydney", "Sydney"], DXB: ["Dubaj", "Dubai"]
+      };
+
+      // "Serwowane z: Warszawa · z cache  CloudFront WAW51" (city and cache in sans; the PoP code is data, in mono).
+      function renderEdge() {
+        if (!edge) return;
+        var d = t[lang];
+        document.querySelectorAll("[data-edge]").forEach(function (dd) {
+          dd.textContent = "";
+          if (!edge.pop) { dd.textContent = "CloudFront"; }
+          else {
+            var city = CITIES[edge.pop.slice(0, 3).toUpperCase()];
+            var lead = document.createElement("span");
+            lead.className = "font-sans";
+            lead.textContent = (city ? city[lang === "pl" ? 0 : 1] : "CloudFront") + (edge.cache ? " · " + d["cache_" + edge.cache] : "");
+            var code = document.createElement("span");
+            code.className = "text-muted";
+            code.textContent = " " + edge.pop.split("-")[0];
+            dd.appendChild(lead); dd.appendChild(code);
+          }
+        });
+        document.querySelectorAll("[data-edge-row]").forEach(function (row) { row.hidden = false; });
+      }
+
+      // The count is stored raw and formatted in the active language (pl: 12 345, en: 12,345).
+      function renderVisits() {
+        if (visits == null) return;
+        var text = visits.toLocaleString(lang === "pl" ? "pl-PL" : "en-US");
+        document.querySelectorAll("[data-visitors]").forEach(function (el) { el.textContent = text; });
+        showVisitRows(true);
+      }
+
       function apply(l, save) {
         lang = l;
         var d = t[l];
@@ -554,27 +651,38 @@
           var k = el.getAttribute("data-i18n-title");
           if (d[k] != null) el.setAttribute("title", d[k]);
         });
+        document.querySelectorAll("[data-i18n-tip]").forEach(function (el) {
+          var k = el.getAttribute("data-i18n-tip");
+          if (d[k] != null) el.setAttribute("data-tip", d[k]);
+        });
         document.querySelector('meta[name="description"]').setAttribute("content", d.doc_desc);
-        caption.textContent = d[activeCaption];
+        caption.textContent = tx(activeCaption);
         label.textContent = d.toggle;
         btn.setAttribute("aria-label", d.toggle_aria);
         btn.setAttribute("lang", d.toggle_lang);
         localDeploy();
+        renderStamps();
+        renderVisits();
+        renderApiStatus();
+        renderEdge();
         if (save) { try { localStorage.setItem("czepiel_lang", l); } catch (e) {} }
         document.documentElement.classList.remove("i18n-pending");
       }
 
       // Deploy metadata is stamped by CI; show an honest label in local previews.
       function localDeploy() {
-        var sha = document.querySelector('[data-deploy="sha"]');
+        var shas = document.querySelectorAll('[data-deploy="sha"]');
         var times = document.querySelectorAll('[data-deploy="time"]');
-        if (sha.dataset.stamped === "no" || sha.textContent.indexOf("__") === 0) {
-          sha.dataset.stamped = "no";
-          sha.classList.add("font-sans");
-          sha.textContent = t[lang].local;
+        if (shas[0].dataset.stamped === "no" || shas[0].textContent.indexOf("__") === 0) {
+          shas.forEach(function (sha) {
+            sha.dataset.stamped = "no";
+            sha.classList.add("font-sans");
+            sha.textContent = t[lang].local;
+          });
           times.forEach(function (el) { el.textContent = "—"; });
-          var a = document.querySelector("[data-deploy-link]");
-          a.href = "https://github.com/filekk/czepiel-dev/commits/main";
+          document.querySelectorAll("[data-deploy-link]").forEach(function (a) {
+            a.href = "https://github.com/filekk/czepiel-dev/commits/main";
+          });
         }
       }
 
@@ -583,19 +691,36 @@
       // Architecture nodes: hover or focus previews, click pins; caption explains the part.
       var nodes = document.querySelectorAll(".node");
       var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      // Announce only deliberate actions (focus, click); pointer hover updates silently.
+      // Hover and focus update the caption silently (tabbing 9 nodes shouldn't read 9 paragraphs);
+      // pressing a node pins its caption and announces it.
       function preview(key, announce) {
         caption.setAttribute("aria-live", announce ? "polite" : "off");
-        caption.textContent = t[lang][key];
+        caption.textContent = tx(key);
       }
       function trace(lane) {
         if (reduced || !lane) return;
         lane.classList.remove("trace"); void lane.offsetWidth; lane.classList.add("trace");
       }
+      // A visit traces both requests in one pass: the page path, then the drop into the counter path.
+      var visitTimers = [];
+      function traceVisit() {
+        visitTimers.forEach(clearTimeout);
+        trace(requestLane);
+        visitTimers = [setTimeout(function () { trace(branch); }, 380), setTimeout(function () { trace(counterLane); }, 620)];
+      }
+      // Hover or focus on a lane plays it once per page view, so it never reads as a loop.
+      function traceOnce(lane, play) {
+        function first(e) {
+          if (e.type === "focusin" && lane.contains(e.relatedTarget)) return;
+          lane.removeEventListener("pointerenter", first); lane.removeEventListener("focusin", first);
+          play();
+        }
+        lane.addEventListener("pointerenter", first); lane.addEventListener("focusin", first);
+      }
       nodes.forEach(function (n) {
         var key = "cap_" + n.dataset.node;
         n.addEventListener("pointerenter", function () { preview(key); });
-        n.addEventListener("focus", function () { preview(key, true); });
+        n.addEventListener("focus", function () { preview(key); });
         n.addEventListener("pointerleave", function () { preview(activeCaption); });
         n.addEventListener("blur", function () { preview(activeCaption); });
         n.addEventListener("click", function () {
@@ -606,23 +731,21 @@
           preview(activeCaption, true);
         });
       });
+      var requestLane = document.querySelector(".flow-request");
+      var branch = document.querySelector(".flow-branch");
       var counterLane = document.querySelector(".flow-counter");
-      counterLane.addEventListener("pointerenter", function () { trace(counterLane); });
-      counterLane.addEventListener("focusin", function (e) { if (!counterLane.contains(e.relatedTarget)) trace(counterLane); });
       var deployLane = document.querySelector(".flow-deploy");
-      deployLane.addEventListener("pointerenter", function () { trace(deployLane); });
-      deployLane.addEventListener("focusin", function (e) { if (!deployLane.contains(e.relatedTarget)) trace(deployLane); });
-      // The request path plays once after the panel settles, then rests.
+      traceOnce(deployLane, function () { trace(deployLane); });
+      // The visit plays once after the panel settles, then rests.
       // On phones the diagram starts folded; it plays when opened.
       var arch = document.getElementById("arch");
-      var requestLane = document.querySelector(".flow-request");
       if (window.matchMedia("(min-width: 1024px)").matches) {
         arch.open = true;
-        setTimeout(function () { trace(requestLane); }, 900);
+        setTimeout(traceVisit, 900);
       }
-      arch.addEventListener("toggle", function () { if (arch.open) trace(requestLane); });
+      arch.addEventListener("toggle", function () { if (arch.open) traceVisit(); });
       document.querySelectorAll("[data-open-arch]").forEach(function (a) {
-        a.addEventListener("click", function () { if (!arch.open) arch.open = true; else trace(requestLane); });
+        a.addEventListener("click", function () { if (!arch.open) arch.open = true; else traceVisit(); });
       });
 
       // Copy email: for visitors without a mail client.
@@ -635,9 +758,10 @@
         document.body.removeChild(ta);
         return ok;
       }
+      // The address lives only in the mailto links; copy reads it from its own row.
       document.querySelectorAll("[data-copy]").forEach(function (b) {
         b.addEventListener("click", function () {
-          var text = b.getAttribute("data-copy");
+          var text = b.closest("[data-copy-row]").querySelector('a[href^="mailto:"]').getAttribute("href").slice(7);
           function done() {
             b.classList.add("is-done");
             copyStatus.textContent = t[lang].copied;
@@ -662,49 +786,54 @@
 
       // Live edge data: on CloudFront, show which edge location served this visitor.
       // The row is reserved up front (no layout shift) and filled when the HEAD request answers.
+      // The PoP code's first three letters are an airport code; show the city a recruiter can read,
+      // keep the code beside it for engineers. Unknown codes fall back to the code alone.
       if (location.protocol === "https:" && window.fetch) {
-        var edgePop = document.getElementById("edge-pop");
-        edgePop.textContent = "CloudFront";
-        document.getElementById("edge-row").hidden = false;
+        edge = { pop: null, cache: null };
+        renderEdge();
         fetch(location.pathname, { method: "HEAD" }).then(function (r) {
           var pop = r.headers.get("x-amz-cf-pop");
           if (!pop) return;
-          var cache = (r.headers.get("x-cache") || "").split(" ")[0];
-          edgePop.textContent = "CloudFront " + pop;
-          document.getElementById("edge-cache").textContent = cache ? "· " + cache : "";
+          var c = (r.headers.get("x-cache") || "").split(" ")[0].toLowerCase();
+          edge = { pop: pop, cache: c.indexOf("hit") > -1 ? "hit" : (c === "miss" ? "miss" : null) };
+          renderEdge();
         }).catch(function () {});
       }
 
       // Visitor counter: increments once per browser session via API Gateway -> Lambda -> DynamoDB.
-      var API_URL = "https://sg2nkg3g0j.execute-api.eu-central-1.amazonaws.com/count";
-      var countEl = document.getElementById("visitor-count");
-      if (countEl && window.fetch && location.protocol === "https:") {
-        var cachedCount = null;
-        try { cachedCount = sessionStorage.getItem("czepiel_visits"); } catch (e) {}
-
-        if (cachedCount) {
-          countEl.textContent = cachedCount;
+      var API_URL = isStamped("apiEndpoint") ? STAMP.apiEndpoint + "/count" : null;
+      // States: no JS, local preview or a failed call = no row at all; loading = a quiet skeleton; success = the number.
+      var visitRows = document.querySelectorAll("[data-visitors-row]");
+      function showVisitRows(on) { visitRows.forEach(function (r) { r.hidden = !on; }); }
+      if (API_URL && window.fetch && location.protocol === "https:") {
+        var cached = null;
+        try { cached = sessionStorage.getItem("czepiel_visit_count"); } catch (e) {}
+        if (cached && /^\d+$/.test(cached)) {
+          // Already counted this session: the API answered earlier in this visit, so report that result
+          // (calling it again would count the visitor twice).
+          visits = Number(cached);
+          renderVisits();
+          setApi("ok");
         } else {
-          fetch(API_URL, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" }
-          })
+          showVisitRows(true);
+          setApi("pending");
+          fetch(API_URL, { method: "POST", headers: { "Content-Type": "application/json" } })
             .then(function (r) {
               if (!r.ok) throw new Error("HTTP " + r.status);
               return r.json();
             })
             .then(function (data) {
-              if (data && typeof data.count === "number") {
-                var formatted = data.count.toLocaleString("en-US");
-                countEl.textContent = formatted;
-                try { sessionStorage.setItem("czepiel_visits", formatted); } catch (e) {}
-              }
+              if (!data || typeof data.count !== "number") throw new Error("bad payload");
+              visits = data.count;
+              renderVisits();
+              setApi("ok");
+              try { sessionStorage.setItem("czepiel_visit_count", String(visits)); } catch (e) {}
             })
-            .catch(function () {
-              countEl.textContent = "—";
-            });
+            .catch(function () { showVisitRows(false); setApi("fail"); });
         }
       }
+
+      document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
 
       // Current section in the nav.
       var links = document.querySelectorAll('nav a.nav-link[href^="#"]');
@@ -713,7 +842,7 @@
           entries.forEach(function (e) {
             if (!e.isIntersecting) return;
             links.forEach(function (a) {
-              if (a.getAttribute("href") === "#" + e.target.id) a.setAttribute("aria-current", "true");
+              if (a.getAttribute("href") === "#" + e.target.id) a.setAttribute("aria-current", "location");
               else a.removeAttribute("aria-current");
             });
           });

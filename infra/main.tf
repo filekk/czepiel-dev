@@ -6,7 +6,7 @@ terraform {
       version = "~> 5.0"
     }
     archive = {
-      source = "hashicorp/archive",
+      source  = "hashicorp/archive",
       version = "~> 2.0"
     }
   }
@@ -191,40 +191,46 @@ resource "aws_lambda_function" "visitor_counter" {
 }
 
 resource "aws_apigatewayv2_api" "visitor_api" {
-  name = "czepiel-dev-visitor-api"
+  name          = "czepiel-dev-visitor-api"
   protocol_type = "HTTP"
   cors_configuration {
     allow_origins = ["https://czepiel.dev", "https://www.czepiel.dev"]
-    allow_methods = ["POST","OPTIONS"]
+    allow_methods = ["POST", "OPTIONS"]
     allow_headers = ["content-type"]
   }
 }
 
 resource "aws_apigatewayv2_integration" "lambda_integration" {
-  api_id = aws_apigatewayv2_api.visitor_api.id
-  integration_type = "AWS_PROXY"
-  integration_uri = aws_lambda_function.visitor_counter.invoke_arn
+  api_id                 = aws_apigatewayv2_api.visitor_api.id
+  integration_type       = "AWS_PROXY"
+  integration_uri        = aws_lambda_function.visitor_counter.invoke_arn
   payload_format_version = "2.0"
 }
 
 resource "aws_apigatewayv2_route" "visitor_route" {
-  api_id = aws_apigatewayv2_api.visitor_api.id
+  api_id    = aws_apigatewayv2_api.visitor_api.id
   route_key = "POST /count"
-  target = "integrations/${aws_apigatewayv2_integration.lambda_integration.id}"
+  target    = "integrations/${aws_apigatewayv2_integration.lambda_integration.id}"
 }
 
 resource "aws_apigatewayv2_stage" "default" {
-  api_id = aws_apigatewayv2_api.visitor_api.id
-  name = "$default"
+  api_id      = aws_apigatewayv2_api.visitor_api.id
+  name        = "$default"
   auto_deploy = true
+
+  # CORS only governs browsers; this caps how fast anyone (curl included) can bump the counter.
+  default_route_settings {
+    throttling_rate_limit  = 5
+    throttling_burst_limit = 10
+  }
 }
 
 resource "aws_lambda_permission" "api_gw" {
-  statement_id = "AllowExecutionFromAPIGateway"
-  action = "lambda:InvokeFunction"
+  statement_id  = "AllowExecutionFromAPIGateway"
+  action        = "lambda:InvokeFunction"
   function_name = aws_lambda_function.visitor_counter.function_name
-  principal = "apigateway.amazonaws.com"
-  source_arn = "${aws_apigatewayv2_api.visitor_api.execution_arn}/*/*"
+  principal     = "apigateway.amazonaws.com"
+  source_arn    = "${aws_apigatewayv2_api.visitor_api.execution_arn}/*/*"
 }
 
 output "bucket_name" {
@@ -241,4 +247,17 @@ output "cloudfront_domain" {
 
 output "api_endpoint" {
   value = aws_apigatewayv2_api.visitor_api.api_endpoint
+}
+# Read back from the deployed resources and stamped into the page by CI, so the deploy panel
+# shows what is actually running rather than hardcoded text.
+output "bucket_region" {
+  value = aws_s3_bucket.site.region
+}
+
+output "table_region" {
+  value = element(split(":", aws_dynamodb_table.visitors_table.arn), 3)
+}
+
+output "lambda_runtime" {
+  value = aws_lambda_function.visitor_counter.runtime
 }

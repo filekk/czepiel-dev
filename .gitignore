@@ -5,3 +5,11 @@ website/style.css
 *.zip
 __pycache__/
 *.py[cod]
+# Local working notes and design tooling (kept on disk, not published: the repo is the website only)
+linkedin-portfolio-info.md
+DESIGN.md
+PRODUCT.md
+.impeccable/
+
+# Source template for website/og-image.png (regenerate locally; the PNG is what ships)
+src/og-image.html

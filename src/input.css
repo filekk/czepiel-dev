@@ -102,6 +102,8 @@
   html { scrollbar-color: var(--c-line-strong) transparent; }
   /* EN visitors (saved choice or non-Polish browser): hold paint until the dictionary is applied (head script adds this, max 1.5s). */
   .i18n-pending body { visibility: hidden; }
+  /* Without JS the language toggle can't work, so it isn't offered. */
+  html:not(.js) #lang-toggle { display: none; }
 }
 
 @layer components {
@@ -123,31 +125,57 @@
   .btn-primary { background: var(--c-accent); border-color: var(--c-accent); color: var(--c-on-accent); }
   .btn-primary:hover { background: var(--c-accent-hover); border-color: var(--c-accent-hover); }
   /* Quiet secondary: profile links step back so the email action leads. */
-  .btn-quiet { background: transparent; border-color: var(--c-line); color: var(--c-muted); }
-  .btn-quiet:hover { background: var(--c-raised); border-color: var(--c-line-strong); color: var(--c-fg); }
+  .btn-quiet { background: transparent; border-color: var(--c-line-strong); color: var(--c-muted); }
+  .btn-quiet:hover { background: var(--c-raised); border-color: var(--c-muted); color: var(--c-fg); }
   /* Square icon button (copy email); swaps to a check for 2s after copying. */
   .btn-icon { width: 2.75rem; padding-inline: 0; justify-content: center; }
   .btn-icon .i-done { display: none; }
-  .btn-icon.is-done { color: var(--c-ok-text); }
+  .btn-icon.is-done { color: var(--c-fg); }
   .btn-icon.is-done .i-idle { display: none; }
   .btn-icon.is-done .i-done { display: block; }
+  /* Copy button: a small label on hover/keyboard focus, so the icon's action is visible, not only announced. */
+  .btn-icon[data-tip] { position: relative; }
+  /* Anchored to the button's right edge so the label grows leftwards, never past the page edge
+     (centred, it overflowed the 390px viewport and the page panned sideways). */
+  .btn-icon[data-tip]::after {
+    content: attr(data-tip); position: absolute; right: 0; bottom: calc(100% + 8px);
+    transform: translateY(2px); opacity: 0; pointer-events: none; white-space: nowrap;
+    padding: 0.25rem 0.5rem; border-radius: 0.375rem; font-size: 0.75rem; font-weight: 500;
+    background: var(--c-fg); color: var(--c-bg);
+    transition: opacity 140ms var(--ease-out-expo), transform 140ms var(--ease-out-expo);
+  }
+  .btn-icon[data-tip]:hover::after, .btn-icon[data-tip]:focus-visible::after { opacity: 1; transform: none; }
+  /* Touch screens never hover; don't render the label at all there. */
+  @media (hover: none) { .btn-icon[data-tip]::after { content: none; } }
+  .btn-icon.is-done[data-tip]::after { opacity: 0; }
 
   .nav-link {
     display: inline-flex; align-items: center; min-height: 2.75rem; padding-inline: 0.75rem;
     font-size: 0.875rem; color: var(--c-muted); border-radius: 0.5rem;
     transition: color 160ms var(--ease-out-expo);
   }
-  .nav-link:hover, .nav-link[aria-current="true"] { color: var(--c-fg); }
+  .nav-link:hover, .nav-link[aria-current="location"] { color: var(--c-fg); }
 
   .chip {
     display: inline-flex; align-items: center; height: 1.75rem; padding-inline: 0.625rem;
     border: 1px solid var(--c-line); border-radius: 999px; font-size: 0.8125rem; color: var(--c-fg);
     background: var(--c-surface);
   }
+  /* A stack chip is also the link to where that technology lives in the repo: the chip row is the
+     stack and the proof at once (replaces a separate "W kodzie:" line that repeated it). */
+  .chip-link { gap: 0.25rem; transition: border-color 160ms var(--ease-out-expo); }
+  .chip-link svg { width: 0.75rem; height: 0.75rem; color: var(--c-muted); transition: color 160ms var(--ease-out-expo); }
+  .chip-link:hover { border-color: var(--c-line-strong); }
+  .chip-link:hover svg { color: var(--c-fg); }
 
   .status-dot { position: relative; display: inline-block; width: 0.5rem; height: 0.5rem; border-radius: 999px; background: var(--c-ok); flex: none; }
+  /* Panel status follows the real API call: grey while connecting, green (pulsing) once the backend
+     answered, grey with muted text if it failed. Green appears nowhere else on the page. */
+  .api-status { color: var(--c-ok-text); }
+  .api-status[data-api-status="pending"], .api-status[data-api-status="fail"] { color: var(--c-muted); }
+  .api-status[data-api-status="pending"] .status-dot, .api-status[data-api-status="fail"] .status-dot { background: var(--c-line-strong); }
   @media (prefers-reduced-motion: no-preference) {
-    .status-dot:not(.still)::after {
+    .api-status[data-api-status="ok"] .status-dot::after {
       content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--c-ok);
       animation: pulse-ring 2.4s var(--ease-out-expo) infinite;
     }
@@ -182,26 +210,58 @@
     transition: border-color 160ms var(--ease-out-expo), background-color 160ms var(--ease-out-expo);
     cursor: pointer;
   }
-  .node small { white-space: nowrap; font-family: var(--font-mono); font-size: 0.6875rem; font-weight: 400; color: var(--c-muted); }
+  .node small { white-space: nowrap; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 400; color: var(--c-muted); }
   .node:hover { border-color: var(--c-line-strong); }
   .node[aria-pressed="true"] { border-color: var(--c-accent); background: var(--c-accent-soft); }
   .wire { position: relative; width: 1.25rem; height: 1px; background: var(--c-line-strong); overflow: visible; }
   .wire::after { content: ""; position: absolute; right: -1px; top: -3px; border: 3.5px solid transparent; border-left: 5px solid var(--c-line-strong); border-right: 0; }
   .wire::before { content: ""; position: absolute; inset: 0; background: var(--c-fg); transform: scaleX(0); transform-origin: left; }
+  /* Branch: the same browser also calls the counter API. A short vertical wire drops from the
+     browser node into the counter row, labelled with the real route. */
+  .flow-branch { display: flex; align-items: center; gap: 0.5rem; height: 1.75rem; padding: 0.25rem 0 0.375rem 1.25rem; }
+  .flow-branch small { font-family: var(--font-mono); font-size: 0.6875rem; color: var(--c-muted); }
+  .wire-down { position: relative; width: 1px; height: 100%; background: var(--c-line-strong); overflow: visible; }
+  .wire-down::after { content: ""; position: absolute; bottom: -1px; left: -3px; border: 3.5px solid transparent; border-top: 5px solid var(--c-line-strong); border-bottom: 0; }
+  .wire-down::before { content: ""; position: absolute; inset: 0; background: var(--c-fg); transform: scaleY(0); transform-origin: top; }
+  .flow-branch.trace .wire-down::before { animation: wire-fill-y 1100ms var(--ease-out-expo); }
+  .flow-branch.trace .wire-down::after { animation: arrow-hit-y 1100ms linear; }
   @media (max-width: 420px) {
     .node { font-size: 0.75rem; padding: 0.5rem; }
     .wire { width: 0.75rem; }
+    .flow-branch { padding-left: 1rem; }
   }
+
+  /* Visitor count while the API answers: a still placeholder the width of a short number (nothing loops). */
+  .skeleton { display: inline-block; width: 3.5ch; height: 0.75em; border-radius: 4px; background: var(--c-raised); vertical-align: -0.05em; }
   /* Path trace: plays once along a lane, then rests. Only runs when JS adds .trace (never under reduced motion). */
   .flow.trace > :nth-child(1) { animation: node-hit 900ms var(--ease-out-expo) 0ms; }
   .flow.trace > :nth-child(2)::before { animation: wire-fill 1100ms var(--ease-out-expo) 220ms; }
+  .flow.trace > :nth-child(2)::after { animation: arrow-hit 1100ms linear 220ms; }
   .flow.trace > :nth-child(3) { animation: node-hit 900ms var(--ease-out-expo) 480ms; }
   .flow.trace > :nth-child(4)::before { animation: wire-fill 1100ms var(--ease-out-expo) 700ms; }
+  .flow.trace > :nth-child(4)::after { animation: arrow-hit 1100ms linear 700ms; }
   .flow.trace > :nth-child(5) { animation: node-hit 900ms var(--ease-out-expo) 960ms; }
   @keyframes node-hit {
     0% { border-color: var(--c-line); }
     25% { border-color: var(--c-fg); box-shadow: 0 0 0 3px var(--c-raised); }
     100% { border-color: var(--c-line); box-shadow: none; }
+  }
+  /* Arrowheads light up as the fill reaches them (the fill completes at ~35%) and fade with the line,
+     so the whole wire, head included, traces and returns to the resting hairline. */
+  @keyframes arrow-hit {
+    0%, 22% { border-left-color: var(--c-line-strong); }
+    32%, 45% { border-left-color: var(--c-fg); }
+    100% { border-left-color: var(--c-line-strong); }
+  }
+  @keyframes arrow-hit-y {
+    0%, 22% { border-top-color: var(--c-line-strong); }
+    32%, 45% { border-top-color: var(--c-fg); }
+    100% { border-top-color: var(--c-line-strong); }
+  }
+  @keyframes wire-fill-y {
+    0% { transform: scaleY(0); opacity: 1; }
+    35% { transform: scaleY(1); opacity: 1; }
+    100% { transform: scaleY(1); opacity: 0; }
   }
   @keyframes wire-fill {
     0% { transform: scaleX(0); opacity: 1; }
