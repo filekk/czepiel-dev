@@ -26,24 +26,20 @@ My portfolio and my take on the Cloud Resume Challenge: a static site on AWS wit
 ## Architecture
 
 ```mermaid
-flowchart LR
-  subgraph visit ["One visit, two requests"]
-    direction LR
-    browser([Browser]) -->|HTTPS| cf[CloudFront<br/>TLS via ACM]
-    cf -->|OAC| s3[(S3<br/>private bucket)]
-    browser -->|POST /count| api[API Gateway<br/>HTTP API]
-    api --> lambda[Lambda<br/>Python]
-    lambda --> ddb[(DynamoDB<br/>on-demand)]
-  end
-
+%%{init: {"flowchart": {"rankSpacing": 28, "nodeSpacing": 30, "padding": 8}}}%%
+flowchart TB
   subgraph deploy ["Every push to main"]
     direction LR
-    push([git push]) --> gha[GitHub Actions<br/>OIDC role]
-    gha --> tf[Terraform<br/>apply]
+    push([git push]) --> gha[GitHub Actions<br/>OIDC role] --> tf[Terraform<br/>apply]
   end
 
-  tf -. provisions .-> visit
-  gha -. sync + invalidate .-> s3
+  subgraph visit ["One visit, two requests"]
+    direction LR
+    browser([Browser]) -->|HTTPS| cf[CloudFront<br/>TLS via ACM] -->|OAC| s3[(S3<br/>private bucket)]
+    browser -->|POST /count| api[API Gateway<br/>HTTP API] --> lambda[Lambda<br/>Python] --> ddb[(DynamoDB<br/>on-demand)]
+  end
+
+  deploy -. provisions, syncs, invalidates .-> visit
 ```
 
 - **The page** is served by CloudFront from a private S3 bucket that only CloudFront can read (Origin Access Control).
