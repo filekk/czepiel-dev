@@ -17,7 +17,7 @@
 
 My portfolio and my take on the Cloud Resume Challenge: a static site on AWS with a serverless visitor counter, where every resource is defined in Terraform and every push to `main` deploys itself.
 
-[Live site](https://czepiel.dev) · Write-up on dev.to: coming soon
+[Live site](https://czepiel.dev) · [Write-up on dev.to](https://dev.to/filekk/from-reverse-engineering-ais-terraform-to-writing-my-own-k2p)
 
 </div>
 
